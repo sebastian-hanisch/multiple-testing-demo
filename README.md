@@ -2,7 +2,7 @@
 
 **[→ Demo live ausprobieren](https://sebastianhanisch-multiple-testing-demo.streamlit.app/)**
 
-Interaktive Demo zum **gleichzeitigen Prüfen vieler Varianten**. **Fünftes Stück der Konzepte-Linie „Experimente und
+Interaktive Demo zum **gleichzeitigen Prüfen vieler Varianten** (Multiple Testing). **Fünftes Stück der Konzepte-Linie „Experimente und
 Wirkungsmessung“** im Portfolio von [Sebastian Hanisch](https://sebastianhanisch.net) (Operations Research und Machine
 Learning), Kind des [A/B-Tests](https://github.com/sebastian-hanisch/ab-test-demo): dort ein Vergleich, hier m Varianten von
 Regel B gegen Regel A. Das Vehikel ist dasselbe: ein Standort mit täglicher Nachbestellung, Regel A (Sicherheitsfaktor 1,0),
@@ -20,9 +20,9 @@ passiert mit der Schätzung der Gewinner-Variante?
   abhängige Tests) oder **eigen** je Vergleich (unabhängige Tests).
 - **Vier Verfahren** (`mtc_multiple.py`): ohne Korrektur, Bonferroni (p·m), Holm (Schritt für Schritt), Benjamini-Hochberg
   (p·m/i mit laufendem Minimum).
-- **Messgrößen:** *mindestens ein Fehlalarm* (familienweise Fehlerrate), *Anteil falscher Entdeckungen* unter allen Meldungen,
+- **Messgrößen:** *mindestens ein Fehlalarm* (familienweise Fehlerrate, FWER), *False Discovery Rate* (FDR, Anteil falscher Entdeckungen) unter allen Meldungen,
   *Teststärke* je echter Variante.
-- **Gewinnerfluch** (`winner`): alle k Varianten mit derselben wahren Wirkung; die mit der größten gemessenen Verbesserung wird
+- **Gewinnerfluch (Winner's Curse)** (`winner`): alle k Varianten mit derselben wahren Wirkung; die mit der größten gemessenen Verbesserung wird
   gekürt; eine Wiederholung zieht für sie frische Fenster.
 - Der Zufalls-Seed der Voreinstellung (52) ist so gewählt, dass das Einzelexperiment die typische Lage zeigt (ein Fehlalarm
   ohne Korrektur); die Häufigkeiten zeigt die Wiederholung über 1 000 Experimente.
@@ -86,7 +86,7 @@ davor an echter Wirkung kostet.
 ## Verifikation
 
 - **Korrekturen** (`tests/test_multiple.py`, `tests/test_oracle_multiple_testing.py`): von Hand; Benjamini-Hochberg gegen
-  `scipy.stats.false_discovery_control`; Holm gegen geschlossenes Testen mit Bonferroni-Lokaltests über alle Teilmengen;
+  `scipy.stats.false_discovery_control`; Holm gegen Closed Testing mit Bonferroni-Lokaltests über alle Teilmengen;
   Ordnung Bonferroni ≤ Holm ≤ Benjamini-Hochberg in den Ablehnungen.
 - **Experimente:** Welch-Test gegen `scipy.stats.ttest_ind`; gemeinsame Kontrolle macht die Tests positiv abhängig, eigene nicht;
   familienweise Fehlerrate unabhängiger Tests gegen 1 − 0,95^m.

@@ -49,7 +49,7 @@ st.markdown(
 Wer **eine** Variante testet, akzeptiert 5 % Fehlalarm. Wer **zwanzig** testet, bekommt bei lauter wirkungslosen Varianten
 im Mittel einen Fehlalarm, und in etwa 40 % der Experimente (gemeinsame Kontrolle) bis knapp zwei Drittel (unabhängige Tests) mindestens einen. Die Demo prüft m Varianten von Regel B
 gegen Regel A, von denen nur einige wirklich wirken, und misst für vier Vorgehensweisen, **wie oft sie falsch anschlagen**
-und **wie viele echte Effekte sie noch finden**. Dazu kommt der **Gewinnerfluch**: wer die *beste* von k Varianten kürt,
+und **wie viele echte Effekte sie noch finden**. Dazu kommt der **Gewinnerfluch** (Winner's Curse): wer die *beste* von k Varianten kürt,
 überschätzt sie, selbst wenn alle gleich gut sind.
 """
 )
@@ -80,7 +80,7 @@ with st.expander("So funktionieren die vier Vorgehensweisen", expanded=True):
   kostet aber viel Teststärke.
 - **Holm:** sortiert die p-Werte und lockert die Schwelle Schritt für Schritt. Hält dieselbe Garantie, ist nie schlechter als
   Bonferroni.
-- **Benjamini-Hochberg:** kontrolliert nicht „irgendein Fehlalarm“, sondern den **Anteil falscher Entdeckungen** unter allen
+- **Benjamini-Hochberg:** kontrolliert nicht „irgendein Fehlalarm“, sondern die **False Discovery Rate** (FDR, Anteil falscher Entdeckungen) unter allen
   Meldungen. Findet mehr, erlaubt aber ab und zu einen Fehlalarm.
 - **Gemeinsame Kontrolle:** Alle Varianten werden gegen dieselben Fenster von Regel A verglichen; die Tests sind dann
   abhängig. Mit **eigener Kontrolle je Vergleich** sind sie unabhängig.
