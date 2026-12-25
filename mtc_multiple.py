@@ -26,8 +26,8 @@ def holm(p):
 
 
 def benjamini_hochberg(p):
-    """Benjamini und Hochberg (1995): p_(i) * m / i, laufendes Minimum von hinten, auf 1 begrenzt (gilt für unabhängige
-    oder positiv abhängige Statistiken)."""
+    """Benjamini und Hochberg (1995): p_(i) * m / i, laufendes Minimum von hinten, auf 1 begrenzt (bewiesen für unabhängige
+    Statistiken und bei positiver Regressionsabhängigkeit PRDS, Benjamini und Yekutieli 2001)."""
     p = np.asarray(p, dtype=float)
     m = p.shape[-1]
     order = np.argsort(p, axis=-1)

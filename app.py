@@ -80,8 +80,8 @@ with st.expander("So funktionieren die vier Vorgehensweisen", expanded=True):
   kostet aber viel Teststärke.
 - **Holm:** sortiert die p-Werte und lockert die Schwelle Schritt für Schritt. Hält dieselbe Garantie, ist nie schlechter als
   Bonferroni.
-- **Benjamini-Hochberg:** kontrolliert nicht „irgendein Fehlalarm“, sondern die **False Discovery Rate** (FDR, Anteil falscher Entdeckungen) unter allen
-  Meldungen. Findet mehr, erlaubt aber ab und zu einen Fehlalarm.
+- **Benjamini-Hochberg:** zielt nicht auf „irgendein Fehlalarm“, sondern auf die **False Discovery Rate** (FDR, Anteil falscher Entdeckungen) unter allen
+  Meldungen. Findet mehr, erlaubt aber ab und zu einen Fehlalarm. Die Voraussetzungen des Beweises stehen unter „Wo die Annahmen enden“.
 - **Gemeinsame Kontrolle:** Alle Varianten werden gegen dieselben Fenster von Regel A verglichen; die Tests sind dann
   abhängig. Mit **eigener Kontrolle je Vergleich** sind sie unabhängig.
         """
@@ -177,8 +177,8 @@ if m1_eff > 0:
         f"Der Preis der Korrektur ist Teststärke: die {m1_eff} echten Varianten werden ohne Korrektur in "
         f"{C.fmt_pct(rows['none']['power'])} der Fälle gefunden, mit Bonferroni in {C.fmt_pct(rows['bonferroni']['power'])}, "
         f"mit Holm in {C.fmt_pct(rows['holm']['power'])} und mit Benjamini-Hochberg in {C.fmt_pct(rows['bh']['power'])}. "
-        "Holm ist fast nie besser als Bonferroni; Benjamini-Hochberg findet mehr, zahlt aber mit gelegentlichen "
-        "Fehlalarmen."
+        f"Holm meldet nie weniger als Bonferroni (hier {C.fmt_num(100 * (rows['holm']['power'] - rows['bonferroni']['power']))} Prozentpunkte "
+        "mehr Teststärke); Benjamini-Hochberg findet mehr, zahlt aber mit gelegentlichen Fehlalarmen."
     )
 
 # --- Gewinnerfluch ---------------------------------------------------------------------------------------------------------------------------
@@ -218,7 +218,7 @@ st.markdown(
 | **Die Zahl der Vergleiche steht vorher fest** | Wer Varianten nachträglich auswählt oder Kennzahlen erst nach dem Blick in die Daten wählt, hat mehr Vergleiche gemacht, als er zählt. | (dieses Stück) |
 | **Eine Korrektur reicht** | Sie schützt die Fehlalarmrate, nicht die Schätzung: der Gewinner bleibt überschätzt. | (dieses Stück) |
 | **Man blickt nur einmal** | Mehrere Blicke je Variante vervielfachen die Zahl der Tests. | Zwischenblicke und dauerndes Hinsehen |
-| **Die Tests sind unabhängig oder positiv abhängig** | Benjamini-Hochberg ist für unabhängige oder positiv abhängige Statistiken bewiesen; bei beliebiger Abhängigkeit braucht es die strengere Variante. | (nicht Teil der Linie) |
+| **Die Tests sind unabhängig oder positiv regressionsabhängig (PRDS)** | Dafür ist Benjamini-Hochberg bewiesen ([Benjamini und Yekutieli 2001](https://www.math.tau.ac.il/~ybenja/MyPapers/benjamini_yekutieli_ANNSTAT2001.pdf)), etwa für einseitige Tests gegen eine gemeinsame Kontrolle im Normalmodell. Die Demo testet zweiseitig: Mit gemeinsamer Kontrolle deckt der Beweis sie nicht ab. Bei beliebiger Abhängigkeit braucht es die strengere Variante. | (nicht Teil der Linie) |
 | **Einheiten unabhängig und gleichartig** | Verhältniskennzahlen und Cluster vergrößern die Streuung jedes einzelnen Vergleichs. | Verhältniskennzahlen und Cluster |
 | **Es gibt keine Streuung der echten Effekte** | Hier haben alle echten Varianten dieselbe Wirkung; wirken sie unterschiedlich, ist die Auswahl teilweise berechtigt. | Bandit statt A/B |
 """
@@ -251,8 +251,8 @@ with st.expander("📐 Mathematische Formulierung"):
     st.markdown(
         r"""
 **Familienweise Fehlerrate.** Bei $m_0$ wirkungslosen Varianten und unabhängigen Tests zum Niveau $\alpha$ ist
-$P(\text{mindestens ein Fehlalarm}) = 1 - (1 - \alpha)^{m_0}$; bei $m_0 = 20$ sind das 64,2 %. Bei gemeinsamer Kontrolle sind die
-Tests positiv abhängig, die Rate liegt darunter.
+$P(\text{mindestens ein Fehlalarm}) = 1 - (1 - \alpha)^{m_0}$; bei $m_0 = 20$ sind das 64,2 %. Bei gemeinsamer Kontrolle hängen die
+Tests zusammen, in der Messung liegt die Rate dann darunter.
 
 **Bonferroni.** Lehne ab, wenn $p_i < \alpha/m$. Garantiert $\mathrm{FWER} \le \alpha$.
 
@@ -260,12 +260,14 @@ Tests positiv abhängig, die Rate liegt darunter.
 Dieselbe Garantie, nie weniger Entdeckungen als Bonferroni.
 
 **Benjamini-Hochberg (1995).** Sei $i^*$ das größte $i$ mit $p_{(i)} \le \alpha\, i/m$; lehne alle $p_{(1)}, \dots, p_{(i^*)}$
-ab. Garantiert $E[\text{falsche Entdeckungen} / \text{Entdeckungen}] \le \alpha\, m_0/m$ bei unabhängigen (oder positiv
-abhängigen) Statistiken.
+ab. Garantiert $E[\text{falsche Entdeckungen} / \text{Entdeckungen}] \le \alpha\, m_0/m$ (ohne Entdeckung zählt der Anteil null) bei
+unabhängigen Statistiken und bei positiver Regressionsabhängigkeit auf den wirkungslosen Vergleichen (PRDS, Benjamini und Yekutieli 2001).
+Die zweiseitigen Tests der Demo mit gemeinsamer Kontrolle deckt das nicht ab.
 
-**Gewinnerfluch.** Für $k$ Schätzungen $\hat\Delta_j = \Delta + \varepsilon_j$ mit unabhängigem Rauschen ist
-$E[\max_j \hat\Delta_j] = \Delta + E[\max_j \varepsilon_j] > \Delta$; der Aufschlag wächst mit $k$ und mit der Streuung. Die
-Wiederholungsmessung der gekürten Variante ist dagegen unverzerrt.
+**Gewinnerfluch.** Für $k$ Schätzungen $\hat\Delta_j = \Delta + \varepsilon_j$ mit Rauschen vom Mittel null, das nicht für alle gleich
+ausfällt, ist $E[\max_j \hat\Delta_j] = \Delta + E[\max_j \varepsilon_j] > \Delta$. In der Demo teilen sich alle $k$ Varianten den Arm A,
+das Rauschen ist also nicht unabhängig; verschieden ist der Anteil aus den Fenstern der Variante. Die Wiederholungsmessung der gekürten
+Variante ist dagegen unverzerrt.
 
 Implementiert in `mtc_multiple.py` (Korrekturen), `mtc_evaluation.py` (Experimente, Gewinnerfluch), `mtc_stats.py` (Welch),
 `mtc_vehicle.py` (Standort-Fenster), `generate_precomputed.py` (Pools).

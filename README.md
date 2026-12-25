@@ -34,10 +34,10 @@ höchstens 0,9 Prozentpunkte; Gewinnerfluch 4 000 Wiederholungen).
 
 | Frage | Befund |
 |---|---|
-| Wie oft gibt es bei 20 wirkungslosen Varianten mindestens einen Fehlalarm? | Ohne Korrektur **64,3 %** bei eigener Kontrolle (Theorie 1 − 0,95²⁰ = 64,2 %), **40,4 %** bei gemeinsamer Kontrolle (die Tests sind positiv abhängig). |
+| Wie oft gibt es bei 20 wirkungslosen Varianten mindestens einen Fehlalarm? | Ohne Korrektur **64,3 %** bei eigener Kontrolle (Theorie 1 − 0,95²⁰ = 64,2 %), **40,4 %** bei gemeinsamer Kontrolle (die Differenzen der Vergleiche sind dann positiv korreliert). |
 | Was halten die Korrekturen? | Bonferroni und Holm **3,6 %** (gemeinsam) bzw. **5,2 %** (eigene Kontrolle); Benjamini-Hochberg **5,2 %**. |
 | Was kosten sie an Teststärke? | Zwei echte Varianten (Faktor 1,4): ohne Korrektur werden sie in **85,6 %** der Fälle gefunden, mit Bonferroni in **45,1 %**, mit Holm in **45,4 %**, mit Benjamini-Hochberg in **50,5 %**. |
-| Wie groß ist der Unterschied zwischen Holm und Bonferroni? | Fast keiner: **0,3 Prozentpunkte** Teststärke bei zwei echten Varianten. |
+| Wie groß ist der Unterschied zwischen Holm und Bonferroni? | Holm meldet nie weniger. Bei zwei echten Varianten sind es **0,3 Prozentpunkte** Teststärke mehr. |
 | Wann lohnt Benjamini-Hochberg? | Bei fünf echten Varianten (eigene Kontrolle): Holm **46,8 %**, Benjamini-Hochberg **62,9 %**. Der Preis: mindestens ein Fehlalarm in **15,0 %** der Experimente, falsche Entdeckungen im Anteil **3,7 %**. |
 | Wie viele Meldungen ohne Korrektur sind falsch? | Bei zwei echten unter 20 Varianten sind im Mittel **21 %** (gemeinsame) bzw. **28 %** (eigene Kontrolle) der Meldungen falsch; bei fünf echten **13 %**. |
 | Und bei kleinen Effekten? | Faktor 1,2 mit fünf echten Varianten: ohne Korrektur **34,6 %** Teststärke und **28 %** falsche Meldungen, mit Bonferroni **6,3 %**, mit Benjamini-Hochberg **8,2 %**. Die Korrektur nimmt fast alles. |
@@ -49,9 +49,9 @@ höchstens 0,9 Prozentpunkte; Gewinnerfluch 4 000 Wiederholungen).
 
 - **Die Zahlen der Vorab-Messreihe auf dem Terminal-Gate** lagen darunter: dort 58,7 % statt 64,2 %, weil der Welch-Test auf den
   schiefen Tagesmitteln im Tail konservativ war. Auf diesem Vehikel stimmt die Theorie (64,3 %).
-- **Holm gegen Bonferroni ist ein Randbefund** (0,3 Punkte), Benjamini-Hochberg der eigentliche Unterschied; im Plan stand
+- **Holm gegen Bonferroni ist bei zwei echten Varianten ein Randbefund** (0,3 Punkte), Benjamini-Hochberg der größere Unterschied; im Plan stand
   „Holm/BH“ als gleichwertige Hälften.
-- **Benjamini-Hochberg hält die Fehlalarmrate nicht**, nur den Anteil falscher Entdeckungen: bei fünf echten Varianten gibt es in
+- **Benjamini-Hochberg hält die Fehlalarmrate nicht**, sein Ziel ist der Anteil falscher Entdeckungen: bei fünf echten Varianten gibt es in
   15 % der Experimente mindestens einen Fehlalarm. Wer „kein einziger Fehlalarm“ braucht, bleibt bei Holm.
 - **Die Korrektur repariert den Gewinnerfluch nicht.** Sie schützt die Fehlalarmrate; die Schätzung des Gewinners bleibt
   überschätzt (1,6-fach). Erst die Wiederholungsmessung ist unverzerrt.
@@ -63,7 +63,7 @@ höchstens 0,9 Prozentpunkte; Gewinnerfluch 4 000 Wiederholungen).
 | **Die Zahl der Vergleiche steht vorher fest** | Nachträglich ausgewählte Varianten oder Kennzahlen sind mehr Vergleiche, als man zählt. | (dieses Stück) |
 | **Eine Korrektur reicht** | Sie schützt die Fehlalarmrate, nicht die Schätzung. | (dieses Stück) |
 | **Man blickt nur einmal** | Mehrere Blicke je Variante vervielfachen die Tests. | Zwischenblicke und dauerndes Hinsehen |
-| **Unabhängig oder positiv abhängig** | Benjamini-Hochberg ist dafür bewiesen; bei beliebiger Abhängigkeit braucht es die strengere Variante. | (nicht Teil der Linie) |
+| **Unabhängig oder positiv regressionsabhängig (PRDS)** | Dafür ist Benjamini-Hochberg bewiesen ([Benjamini und Yekutieli 2001](https://www.math.tau.ac.il/~ybenja/MyPapers/benjamini_yekutieli_ANNSTAT2001.pdf), Theorem 1.2), etwa für einseitige Tests gegen eine gemeinsame Kontrolle im Normalmodell. Die Demo testet zweiseitig: Mit gemeinsamer Kontrolle deckt der Beweis sie nicht ab; gemessen ist dort bei zwei echten Varianten (Faktor 1,4) ein Anteil falscher Entdeckungen von **3,7 %**. Bei beliebiger Abhängigkeit braucht es die strengere Variante (Theorem 1.3). | (nicht Teil der Linie) |
 | **Einheiten unabhängig und gleichartig** | Verhältniskennzahlen und Cluster vergrößern die Streuung jedes Vergleichs. | Verhältniskennzahlen und Cluster |
 | **Die echten Effekte sind gleich groß** | Hier haben alle echten Varianten dieselbe Wirkung; bei verschiedenen Wirkungen ist die Auswahl teilweise berechtigt. | Bandit statt A/B |
 

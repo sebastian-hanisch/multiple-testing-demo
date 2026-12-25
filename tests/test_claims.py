@@ -39,6 +39,7 @@ def test_two_real_effects_the_price_of_correction(pools):
     assert 0.0 <= gap <= 1.0                  # Holm gegen Bonferroni: etwa 0,3 Prozentpunkte
     assert pct(shared["bh"]["fwer"]) == pytest.approx(6.3, abs=1.5)
     assert pct(shared["none"]["fdr"]) == pytest.approx(21.2, abs=2.0)
+    assert pct(shared["bh"]["fdr"]) == pytest.approx(3.7, abs=1.0)        # gemessen, nicht vom Beweis gedeckt (zweiseitig, gemeinsame Kontrolle)
     own = rows(pools, 2, 1.4, False)
     assert pct(own["none"]["fdr"]) == pytest.approx(28.2, abs=2.0)
     assert pct(own["bh"]["fwer"]) == pytest.approx(8.7, abs=1.8)
